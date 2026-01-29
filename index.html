@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Root Cause Classifier</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Root Cause Classifier</h2>
+
+    <label for="savedCases">Load Saved Case:</label>
+    <select id="savedCases" onchange="loadCase()">
+      <option value="">-- Select a case --</option>
+    </select>
+
+    <label for="caseName">Case Name:</label>
+    <input id="caseName" type="text" placeholder="e.g. Isabel – Additional Screening"/>
+
+    <label for="channel">Channel:</label>
+    <select id="channel">
+      <option value="Chat">Chat</option>
+      <option value="Email">Email</option>
+    </select>
+
+    <label for="thread">Paste Chat / Email Thread:</label>
+    <textarea id="thread" rows="9" placeholder="Paste the full thread here..."></textarea>
+
+    <label for="outputFormat">Output Format:</label>
+    <select id="outputFormat" onchange="renderOutputIfAvailable()">
+      <option value="zendesk">Zendesk Internal Note</option>
+      <option value="jira">Jira Root Cause</option>
+      <option value="plain">Plain Structured</option>
+    </select>
+
+    <button class="analyze-btn" onclick="analyzeThread()">Analyze</button>
+    <button class="copy-btn" onclick="copyOutput()">Copy Output</button>
+
+    <button class="save-btn" onclick="saveCase()">Save Case</button>
+    <button class="update-btn" onclick="updateCase()">Update Case</button>
+    <button class="delete-btn" onclick="deleteCase()">Delete Case</button>
+
+    <div id="result" class="result" style="display:none;"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
